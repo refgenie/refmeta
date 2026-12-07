@@ -15,7 +15,7 @@ rules:
   core: copies[kind=fasta].location
   direction: both
   transform: null
-  lossy: May hold several space-separated URLs that are concatenated into one collection; kept as one string.
+  lossy: May hold several URLs, separated by spaces, whose FASTA files are joined into one. refmeta keeps it as one string.
   example: {native: hg38.fa.gz, core: hg38.fa.gz, file: examples/store_sources_legacy_hg38.csv}
 - native: name
   core: collection.aliases[namespace=refgenie].value
@@ -45,14 +45,15 @@ rules:
   core: assembly.labels[namespace=refgenie.genome_assembly].value
   direction: both
   transform: null
-  lossy: Mixes assembly names (GRCh38), UCSC names (hg38) and iGenomes labels; kept as a label.
+  lossy: Mixes assembly names (GRCh38), UCSC names (hg38) and iGenomes names, so refmeta keeps it as a name that may not be
+    unique.
   example: {native: hg38, core: hg38, file: examples/store_sources_legacy_hg38.csv}
 - native: accession
   core: assembly.accessions
   direction: both
   transform:
     accession: {}
-  lossy: A claim checked against NCBI by build_aliases, not a verified fact.
+  lossy: A claim that build_aliases checks against NCBI, not a verified fact.
   example:
     native: GCA_000001405.15
     core: {namespace: insdc.gca, value: GCA_000001405.15}

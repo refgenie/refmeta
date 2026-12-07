@@ -14,8 +14,8 @@ rules:
   core: deployments[system=galaxy].table
   direction: both
   transform: null
-  lossy: A request can write several tables (all_fasta and __dbkeys__); only the first is kept as the table, the
-    rest go to conflicts.
+  lossy: A request can fill several tables (all_fasta and __dbkeys__). refmeta keeps only the first as the table and sets the
+    rest aside as conflicts.
   example:
     native: &id001 [all_fasta]
     core: *id001
@@ -67,7 +67,7 @@ rules:
   transform:
     rekey:
       keys: {identifier: name}
-  lossy: These are the sequence names of the resulting FASTA, in order, only when sort_selector is custom and handle_not_listed_selector
+  lossy: The sequence names of the FASTA Galaxy builds, in order. They mean that only when sort_selector is custom and handle_not_listed_selector
     is discard.
   example:
     native:

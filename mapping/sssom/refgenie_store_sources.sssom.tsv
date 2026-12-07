@@ -18,13 +18,13 @@
 #- https://github.com/refgenie/refgenie-registry/blob/master/stores/sources_schema.json
 #- https://refgenie.github.io/refmeta/core/0.1/core.schema.json
 subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	subject_type	object_type	comment
-refgenie_store_sources:fasta	fasta	skos:closeMatch	refmeta:copies.location	copies[kind=fasta].location	semapv:ManualMappingCuration	rdf property	rdf property	Lossy: May hold several space-separated URLs that are concatenated into one collection; kept as one string.
+refgenie_store_sources:fasta	fasta	skos:closeMatch	refmeta:copies.location	copies[kind=fasta].location	semapv:ManualMappingCuration	rdf property	rdf property	Lossy: May hold several URLs, separated by spaces, whose FASTA files are joined into one. refmeta keeps it as one string.
 refgenie_store_sources:name	name	skos:exactMatch	refmeta:collection.aliases.value	collection.aliases[namespace=refgenie].value	semapv:ManualMappingCuration	rdf property	rdf property	
 refgenie_store_sources:organism	organism	skos:closeMatch	refmeta:assembly.taxon.name	assembly.taxon.name	semapv:ManualMappingCuration	rdf property	rdf property	Lossy: Sometimes includes the strain (Saccharomyces cerevisiae strain S288C).
 refgenie_store_sources:source	source	skos:exactMatch	refmeta:collection.provider	collection.provider	semapv:ManualMappingCuration	rdf property	rdf property	
 refgenie_store_sources:version	version	skos:exactMatch	refmeta:collection.providerVersion	collection.providerVersion	semapv:ManualMappingCuration	rdf property	rdf property	
-refgenie_store_sources:genome_assembly	genome_assembly	skos:closeMatch	refmeta:assembly.labels.value	assembly.labels[namespace=refgenie.genome_assembly].value	semapv:ManualMappingCuration	rdf property	rdf property	Lossy: Mixes assembly names (GRCh38), UCSC names (hg38) and iGenomes labels; kept as a label.
-refgenie_store_sources:accession	accession	skos:closeMatch	refmeta:assembly.accessions	assembly.accessions	semapv:ManualMappingCuration	rdf property	rdf property	Value transformed (accession). Lossy: A claim checked against NCBI by build_aliases, not a verified fact.
+refgenie_store_sources:genome_assembly	genome_assembly	skos:closeMatch	refmeta:assembly.labels.value	assembly.labels[namespace=refgenie.genome_assembly].value	semapv:ManualMappingCuration	rdf property	rdf property	Lossy: Mixes assembly names (GRCh38), UCSC names (hg38) and iGenomes names, so refmeta keeps it as a name that may not be unique.
+refgenie_store_sources:accession	accession	skos:closeMatch	refmeta:assembly.accessions	assembly.accessions	semapv:ManualMappingCuration	rdf property	rdf property	Value transformed (accession). Lossy: A claim that build_aliases checks against NCBI, not a verified fact.
 refgenie_store_sources:synonyms	synonyms	skos:exactMatch	refmeta:collection.labels.value	collection.labels[namespace=refgenie.synonym].value	semapv:ManualMappingCuration	rdf property	rdf property	Value transformed (split).
 refgenie_store_sources:gtf	gtf	skos:exactMatch	refmeta:copies.location	copies[kind=gtf].location	semapv:ManualMappingCuration	rdf property	rdf property	
 refgenie_store_sources:assembly_report	assembly_report	skos:exactMatch	refmeta:copies.location	copies[kind=assembly_report].location	semapv:ManualMappingCuration	rdf property	rdf property	

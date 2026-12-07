@@ -38,7 +38,7 @@ rules:
   direction: both
   transform:
     split: {sep: ','}
-  lossy: Alternative names carry no authority, so they land in namespace 'unspecified'.
+  lossy: SAM does not say who issued these other names, so their namespace is 'unspecified'.
   example:
     native: chrMT,M,chrM
     core: [chrMT, M, chrM]
@@ -49,7 +49,7 @@ rules:
   transform:
     regex: {pattern: '^([^:*]+)'}
   missing: '*'
-  lossy: AH '*' (alt locus, placement unknown) gives no value.
+  lossy: AH '*' means an alt locus whose place is unknown, so there is no value.
   example: null
   note: No example file sets this field.
 - native: AH
@@ -80,7 +80,8 @@ rules:
   core: copies[kind=fasta].location
   direction: both
   transform: null
-  lossy: UR is per sequence; one location per record is kept (the first), others go to conflicts.
+  lossy: SAM gives a UR for each sequence, but refmeta keeps one file location per record (the first). Any different ones are
+    set aside as conflicts.
   example: {native: /seq/references/Homo_sapiens_assembly38/v0/Homo_sapiens_assembly38.fasta, core: /seq/references/Homo_sapiens_assembly38/v0/Homo_sapiens_assembly38.fasta,
     file: examples/sam_dict_broad_hg38_Homo_sapiens_assembly38.dict}
 - native: AS

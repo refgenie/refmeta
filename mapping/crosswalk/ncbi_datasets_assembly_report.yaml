@@ -61,7 +61,7 @@ rules:
   core: assembly.taxon.name
   direction: both
   transform: null
-  lossy: Includes the strain for strain-level taxa (Saccharomyces cerevisiae S288C).
+  lossy: Includes the strain when the organism is a specific strain (Saccharomyces cerevisiae S288C).
   example: {native: Homo sapiens, core: Homo sapiens, file: examples/datasets_dataset_report_GCA_000001405.15.json}
 - native: organism.common_name
   core: assembly.taxon.commonName
@@ -152,7 +152,7 @@ rules:
   core: assembly.labels[namespace=ucsc].value
   direction: both
   transform: null
-  lossy: UCSC's name for the assembly. NCBI puts hg38 on all four GRCh38 accessions, so it is a label, not an id.
+  lossy: UCSC's name for the assembly. NCBI puts hg38 on all four GRCh38 accessions, so it does not pick out one of them.
   example: {native: hg38, core: hg38, file: examples/datasets_dataset_report_GCA_000001405.15.json}
 - native: assembly_info.sequencing_tech
   core: assembly.instrument

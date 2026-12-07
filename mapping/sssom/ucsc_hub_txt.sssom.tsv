@@ -18,7 +18,7 @@
 #- https://genome.ucsc.edu/goldenPath/help/trackDb/trackDbHub.html#hub_txt
 #- https://refgenie.github.io/refmeta/core/0.1/core.schema.json
 subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	subject_type	object_type	comment
-ucsc_hub_txt:hub	hub	skos:closeMatch	refmeta:deployments.key	deployments[system=ucsc,table=hub].key	semapv:ManualMappingCuration	rdf property	rdf property	Lossy: The hub.txt URL, not this id, is the hub's real identity.
+ucsc_hub_txt:hub	hub	skos:closeMatch	refmeta:deployments.key	deployments[system=ucsc,table=hub].key	semapv:ManualMappingCuration	rdf property	rdf property	Lossy: The hub.txt URL is what really identifies a hub, not this id.
 ucsc_hub_txt:shortLabel	shortLabel	skos:exactMatch	refmeta:deployments.displayName	deployments[system=ucsc,table=hub].displayName	semapv:ManualMappingCuration	rdf property	rdf property	
 ucsc_hub_txt:longLabel	longLabel	skos:exactMatch	sssom:NoTermFound		semapv:ManualMappingCuration	rdf property		Longer hub label.
 ucsc_hub_txt:useOneFile	useOneFile	skos:exactMatch	sssom:NoTermFound		semapv:ManualMappingCuration	rdf property		Hub layout setting.

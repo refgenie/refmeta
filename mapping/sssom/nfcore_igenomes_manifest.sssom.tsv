@@ -20,7 +20,7 @@
 subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	subject_type	object_type	comment
 nfcore_igenomes_manifest:uri	uri	skos:exactMatch	refmeta:copies.location	copies[].location	semapv:ManualMappingCuration	rdf property	rdf property	
 nfcore_igenomes_manifest:species	species	skos:exactMatch	refmeta:assembly.taxon.name	assembly.taxon.name	semapv:ManualMappingCuration	rdf property	rdf property	Value transformed (replace).
-nfcore_igenomes_manifest:source	source	skos:closeMatch	refmeta:collection.provider	collection.provider	semapv:ManualMappingCuration	rdf property	rdf property	Lossy: The provider in the path does not tell the naming style: iGenomes NCBI/GRCh38 uses UCSC-style names.
+nfcore_igenomes_manifest:source	source	skos:closeMatch	refmeta:collection.provider	collection.provider	semapv:ManualMappingCuration	rdf property	rdf property	Lossy: The provider folder does not tell you how sequences are named: iGenomes NCBI/GRCh38 uses UCSC-style names (chr1).
 nfcore_igenomes_manifest:build	build	skos:exactMatch	refmeta:collection.labels.value	collection.labels[namespace=igenomes].value	semapv:ManualMappingCuration	rdf property	rdf property	
 nfcore_igenomes_manifest:section	section	skos:exactMatch	sssom:NoTermFound		semapv:ManualMappingCuration	rdf property		Path segment (Sequence, Annotation); part of the location.
 nfcore_igenomes_manifest:subpath	subpath	skos:exactMatch	sssom:NoTermFound		semapv:ManualMappingCuration	rdf property		Rest of the path; part of the location.

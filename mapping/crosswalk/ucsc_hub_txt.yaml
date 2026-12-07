@@ -14,7 +14,7 @@ rules:
   core: deployments[system=ucsc,table=hub].key
   direction: both
   transform: null
-  lossy: The hub.txt URL, not this id, is the hub's real identity.
+  lossy: The hub.txt URL is what really identifies a hub, not this id.
   example: {native: GCF_000146045.2 genome assembly, core: GCF_000146045.2 genome assembly, file: examples/genark_GCF_000146045.2_hub.txt}
 - native: shortLabel
   core: deployments[system=ucsc,table=hub].displayName

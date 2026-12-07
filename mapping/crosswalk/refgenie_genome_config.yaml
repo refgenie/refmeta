@@ -57,7 +57,7 @@ rules:
   core: deployments[system=refgenie].key
   direction: both
   transform: null
-  lossy: Only the tag; the full refgenie key is <genome>/<asset>:<tag>.
+  lossy: Only the tag. The full refgenie key is <genome>/<asset>:<tag>.
   example: {native: default, core: default, file: examples/legacy_genome_config_refgenomes.databio.org_hg38.yaml}
 - native: genomes.{genome}.assets.{asset}.tags.{tag}.asset_path
   core: copies[0].location

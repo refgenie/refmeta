@@ -19,5 +19,5 @@
 subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	subject_type	object_type	comment
 bioconductor_chrominfo_ucsc:chrom	chrom	skos:exactMatch	refmeta:sequences.name	sequences[].name	semapv:ManualMappingCuration	rdf property	rdf property	
 bioconductor_chrominfo_ucsc:size	size	skos:exactMatch	refmeta:sequences.length	sequences[].length	semapv:ManualMappingCuration	rdf property	rdf property	
-bioconductor_chrominfo_ucsc:assembled	assembled	skos:closeMatch	refmeta:sequences.role	sequences[].role	semapv:ManualMappingCuration	rdf property	rdf property	Value transformed (map). Lossy: Only TRUE maps (to assembled-molecule); FALSE says only 'not assembled' and gives no role.
+bioconductor_chrominfo_ucsc:assembled	assembled	skos:closeMatch	refmeta:sequences.role	sequences[].role	semapv:ManualMappingCuration	rdf property	rdf property	Value transformed (map). Lossy: TRUE means the sequence is a chromosome (role assembled-molecule). FALSE only says it is not one, without saying what it is, so refmeta leaves the role empty.
 bioconductor_chrominfo_ucsc:circular	circular	skos:exactMatch	refmeta:sequences.circular	sequences[].circular	semapv:ManualMappingCuration	rdf property	rdf property	

@@ -22,8 +22,8 @@ rules:
   transform:
     rekey:
       keys: {chrom: name, len: length}
-  lossy: The API natural-sorts the names, so the order is not the .len file's order; a paged response holds only
-    part of the list.
+  lossy: The API sorts the names (chr1, chr2, ... chr10), so the order is not the .len file's order. A paged response holds
+    only part of the list.
   example:
     native:
     - {chrom: chrI, len: 230218}

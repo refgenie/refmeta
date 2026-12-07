@@ -21,7 +21,7 @@ subject_id	subject_label	predicate_id	object_id	object_label	mapping_justificati
 ga4gh_vcf_header_contig:ID	ID	skos:exactMatch	refmeta:sequences.name	sequences[].name	semapv:ManualMappingCuration	rdf property	rdf property	
 ga4gh_vcf_header_contig:length	length	skos:exactMatch	refmeta:sequences.length	sequences[].length	semapv:ManualMappingCuration	rdf property	rdf property	
 ga4gh_vcf_header_contig:md5	md5	skos:exactMatch	refmeta:sequences.md5	sequences[].md5	semapv:ManualMappingCuration	rdf property	rdf property	
-ga4gh_vcf_header_contig:URL	URL	skos:closeMatch	refmeta:copies.location	copies[kind=fasta].location	semapv:ManualMappingCuration	rdf property	rdf property	Lossy: Per contig in VCF; one location per record is kept. No example file sets this field.
+ga4gh_vcf_header_contig:URL	URL	skos:closeMatch	refmeta:copies.location	copies[kind=fasta].location	semapv:ManualMappingCuration	rdf property	rdf property	Lossy: VCF gives a URL for each contig, but refmeta keeps one file location per record. No example file sets this field.
 ga4gh_vcf_header_contig:assembly	assembly	skos:closeMatch	refmeta:assembly.labels.value	assembly.labels[namespace=vcf.assembly].value	semapv:ManualMappingCuration	rdf property	rdf property	Lossy: Free text: a FASTA file name, gnomAD_GRCh38, or a number.
 ga4gh_vcf_header_contig:species	species	skos:exactMatch	refmeta:assembly.taxon.name	assembly.taxon.name	semapv:ManualMappingCuration	rdf property	rdf property	
 ga4gh_vcf_header_contig:accession	accession	skos:exactMatch	refmeta:sequences.aliases.value	sequences[].aliases[namespace=insdc].value	semapv:ManualMappingCuration	rdf property	rdf property	

@@ -41,7 +41,8 @@ rules:
     map:
       values: {dna: not-masked, unmasked: not-masked, dna_sm: soft-masked, softmasked: soft-masked, dna_rm: hard-masked,
         hardmasked: hard-masked}
-  lossy: The release FTP writes dna, the new FTP unmasked; both become not-masked and are written back as dna.
+  lossy: The release FTP site says dna and the new FTP site says unmasked; both mean the sequence is not masked. When writing,
+    refmeta uses dna.
   example: {native: dna, core: not-masked, file: examples/fasta_headers_Homo_sapiens.GRCh38.dna.toplevel.txt}
 unmapped:
 - {native: coord_system_name, per: row, reason: 'chromosome or scaffold: Ensembl''s coordinate system.'}

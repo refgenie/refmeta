@@ -28,7 +28,7 @@ rules:
   core: assembly.taxon.name
   direction: both
   transform: null
-  lossy: Lower case (homo sapiens).
+  lossy: All lower case (homo sapiens).
   example: {native: homo sapiens, core: homo sapiens, file: examples/genome_mapping_tbl_human_yeast.csv}
 - native: commonName
   core: assembly.taxon.commonName

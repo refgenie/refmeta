@@ -20,8 +20,8 @@ rules:
   core: collection.labels[namespace=galaxy.dbkey].value
   direction: both
   transform: null
-  lossy: A dbkey names a build, which can cover several sequence collections (hg38, hg38canon and hg38female all
-    have dbkey hg38).
+  lossy: 'Not unique: several different FASTA files can share one dbkey. For example, Galaxy''s hg38, hg38canon and hg38female
+    all have dbkey hg38.'
   example: {native: hg38, core: hg38, file: examples/builds.txt}
 - native: display_name
   core: deployments[system=galaxy,table=builds].displayName

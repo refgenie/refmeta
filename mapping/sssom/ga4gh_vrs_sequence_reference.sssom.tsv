@@ -20,7 +20,7 @@
 subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	subject_type	object_type	comment
 ga4gh_vrs_sequence_reference:refgetAccession	refgetAccession	skos:exactMatch	refmeta:sequences.digest	sequences[].digest	semapv:ManualMappingCuration	rdf property	rdf property	
 ga4gh_vrs_sequence_reference:name	name	skos:exactMatch	refmeta:sequences.name	sequences[].name	semapv:ManualMappingCuration	rdf property	rdf property	
-ga4gh_vrs_sequence_reference:aliases	aliases	skos:closeMatch	refmeta:sequences.aliases.value	sequences[].aliases[namespace=unspecified].value	semapv:ManualMappingCuration	rdf property	rdf property	Lossy: VRS aliases carry no naming authority, so they land in namespace 'unspecified'.
+ga4gh_vrs_sequence_reference:aliases	aliases	skos:closeMatch	refmeta:sequences.aliases.value	sequences[].aliases[namespace=unspecified].value	semapv:ManualMappingCuration	rdf property	rdf property	Lossy: VRS does not say who issued these names, so their namespace is 'unspecified'.
 ga4gh_vrs_sequence_reference:description	description	skos:exactMatch	refmeta:sequences.description	sequences[].description	semapv:ManualMappingCuration	rdf property	rdf property	No example file sets this field.
 ga4gh_vrs_sequence_reference:circular	circular	skos:exactMatch	refmeta:sequences.circular	sequences[].circular	semapv:ManualMappingCuration	rdf property	rdf property	
 ga4gh_vrs_sequence_reference:id	id	skos:exactMatch	sssom:NoTermFound		semapv:ManualMappingCuration	rdf property		Identifier in the producing system only.

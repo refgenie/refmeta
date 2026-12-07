@@ -46,8 +46,7 @@ rules:
   transform:
     map:
       values: {INSDC: insdc, RefSeq: refseq, UCSC: ucsc, Ensembl: ensembl}
-  lossy: Upper-case authority labels (ENA sends INSDC) are lower-cased; writing gives the lower-case form the refget
-    spec recommends.
+  lossy: Upper-case authority names (ENA sends INSDC) are changed to lower case, as the refget standard recommends.
   example:
     native: [INSDC]
     core: [insdc]

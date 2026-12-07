@@ -65,6 +65,14 @@ def normalize(core: str) -> tuple[str, str]:
     return ".".join(segs), ", ".join(quals)
 
 
+_CORE = re.compile(r"(?<![-\w])(?:the )?core\b(?! database)")
+
+
+def plain_reason(why: str) -> str:
+    """Crosswalks call the shared model 'core'; the website calls it refmeta."""
+    return _CORE.sub("refmeta", why)
+
+
 def level_of(path: str) -> str:
     return LEVEL_OF.get(path.split(".")[0], "other")
 
@@ -196,7 +204,7 @@ def build() -> str:
                         concepts[m["core"]] = {"path": m["core"], "level": level_of(m["core"]),
                                                "d": desc, "t": typ}
             else:
-                t["u"] = why
+                t["u"] = plain_reason(why)
             terms.append(t)
 
     # within a level, the fields that the most sources share come first

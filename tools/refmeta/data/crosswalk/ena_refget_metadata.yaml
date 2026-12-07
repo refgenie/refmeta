@@ -35,7 +35,7 @@ rules:
       keys: {alias: value, naming_authority: namespace}
       values:
         namespace: {INSDC: insdc}
-  lossy: INSDC is lower-cased to the refget-recommended insdc.
+  lossy: INSDC is changed to lower case (insdc), as the refget standard recommends.
   example:
     native:
     - {alias: CM000663.2, naming_authority: INSDC}

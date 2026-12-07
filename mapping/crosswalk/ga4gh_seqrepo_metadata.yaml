@@ -48,8 +48,8 @@ rules:
     curie:
       namespaces: {NCBI: refseq, refseq: refseq, MD5: md5, ga4gh: ga4gh, sha512t24u: sha512t24u, VMC: vmc, SEGUID: seguid,
         SHA1: sha1}
-  lossy: 'Prefixes are normalized: NCBI: and refseq: both become refseq (one is written back), and assembly-name
-    prefixes (GRCh38.p1:) are lower-cased (grch38.p1). Digest aliases stay in the alias list as well.'
+  lossy: 'Prefixes are made consistent: NCBI: and refseq: both become refseq (only one is written back), and assembly-name prefixes
+    (GRCh38.p1:) become lower case (grch38.p1). Digest aliases also stay in the alias list.'
   example:
     native: ['GRCh38:1', 'GRCh38:chr1', 'GRCh38.p1:1']
     core:

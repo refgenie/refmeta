@@ -20,4 +20,4 @@ subject_id	subject_label	predicate_id	object_id	object_label	mapping_justificati
 bioconductor_seqinfo:seqnames	seqnames	skos:exactMatch	refmeta:sequences.name	sequences[].name	semapv:ManualMappingCuration	rdf property	rdf property	
 bioconductor_seqinfo:seqlengths	seqlengths	skos:exactMatch	refmeta:sequences.length	sequences[].length	semapv:ManualMappingCuration	rdf property	rdf property	
 bioconductor_seqinfo:isCircular	isCircular	skos:exactMatch	refmeta:sequences.circular	sequences[].circular	semapv:ManualMappingCuration	rdf property	rdf property	
-bioconductor_seqinfo:genome	genome	skos:closeMatch	refmeta:collection.labels.value	collection.labels[namespace=bioconductor].value	semapv:ManualMappingCuration	rdf property	rdf property	Lossy: Per sequence in Seqinfo; a Seqinfo mixing genomes keeps the first and lists the rest in conflicts.
+bioconductor_seqinfo:genome	genome	skos:closeMatch	refmeta:collection.labels.value	collection.labels[namespace=bioconductor].value	semapv:ManualMappingCuration	rdf property	rdf property	Lossy: Seqinfo stores a genome name for every sequence. If they differ, refmeta keeps the first and sets the others aside as conflicts.

@@ -30,7 +30,7 @@ rules:
   core: sequences[].aliases[namespace=unspecified].value
   direction: both
   transform: null
-  lossy: VRS aliases carry no naming authority, so they land in namespace 'unspecified'.
+  lossy: VRS does not say who issued these names, so their namespace is 'unspecified'.
   example:
     native: &id001 [chrI, BK006935.2]
     core: *id001

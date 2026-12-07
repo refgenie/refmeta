@@ -20,7 +20,7 @@
 subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	subject_type	object_type	comment
 bioconductor_genome_mapping_tbl:ensemblID	ensemblID	skos:exactMatch	refmeta:assembly.labels.value	assembly.labels[namespace=ensembl].value	semapv:ManualMappingCuration	rdf property	rdf property	
 bioconductor_genome_mapping_tbl:ucscID	ucscID	skos:closeMatch	refmeta:assembly.labels.value	assembly.labels[namespace=ucsc].value	semapv:ManualMappingCuration	rdf property	rdf property	Lossy: Some rows look wrong (NCBI36 maps to hg19, GRCh37.p13 to hg38).
-bioconductor_genome_mapping_tbl:organism	organism	skos:closeMatch	refmeta:assembly.taxon.name	assembly.taxon.name	semapv:ManualMappingCuration	rdf property	rdf property	Lossy: Lower case (homo sapiens).
+bioconductor_genome_mapping_tbl:organism	organism	skos:closeMatch	refmeta:assembly.taxon.name	assembly.taxon.name	semapv:ManualMappingCuration	rdf property	rdf property	Lossy: All lower case (homo sapiens).
 bioconductor_genome_mapping_tbl:commonName	commonName	skos:exactMatch	refmeta:assembly.taxon.commonName	assembly.taxon.commonName	semapv:ManualMappingCuration	rdf property	rdf property	
 bioconductor_genome_mapping_tbl:releaseName	releaseName	skos:exactMatch	refmeta:assembly.description	assembly.description	semapv:ManualMappingCuration	rdf property	rdf property	
 bioconductor_genome_mapping_tbl:origEnsemblVersion	origEnsemblVersion	skos:exactMatch	sssom:NoTermFound		semapv:ManualMappingCuration	rdf property		First Ensembl release with this name; release history.

@@ -47,8 +47,8 @@ rules:
     map:
       values: {Chromosome: assembled-molecule, Mitochondrion: assembled-molecule, unlocalized: unlocalized-scaffold,
         unplaced: unplaced-scaffold}
-  lossy: rl mixes role and molecule type; Chromosome and Mitochondrion both become assembled-molecule (written back
-    as Chromosome). alt-scaffold and decoy pass through unchanged.
+  lossy: rl mixes two ideas, the sequence's role and its molecule type. Chromosome and Mitochondrion both become assembled-molecule
+    (written back as Chromosome). alt-scaffold and decoy pass through unchanged.
   example: {native: Chromosome, core: assembled-molecule, file: examples/ftp_GCA_000001405.15_GRCh38_full_analysis_set.deflines.txt}
 - native: rl
   core: sequences[].molecule
@@ -77,7 +77,7 @@ rules:
   transform:
     map:
       values: {circular: true}
-  lossy: Linear sequences have no tp tag; false is not written back.
+  lossy: Linear sequences have no tp tag, so refmeta does not write one for them.
   example: {native: circular, core: true, file: examples/ftp_GCA_000001405.15_GRCh38_full_analysis_set.deflines.txt}
 - native: rg
   core: sequences[].placement.chromosome

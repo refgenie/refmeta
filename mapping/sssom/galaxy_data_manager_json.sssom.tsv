@@ -18,12 +18,12 @@
 #- https://galaxyproject.org/admin/tools/data-managers/how-to/define/#example-json-output-from-tool-to-galaxy-dbkey-is-saccer2
 #- https://refgenie.github.io/refmeta/core/0.1/core.schema.json
 subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	subject_type	object_type	comment
-galaxy_data_manager_json:data_table	data_table	skos:closeMatch	refmeta:copies.kind	copies[0].kind	semapv:ManualMappingCuration	rdf property	rdf property	Used only to core. Value transformed (map). Lossy: Tables not in the list pass their own name through as the kind.
+galaxy_data_manager_json:data_table	data_table	skos:closeMatch	refmeta:copies.kind	copies[0].kind	semapv:ManualMappingCuration	rdf property	rdf property	Used only to core. Value transformed (map). Lossy: For a table refmeta does not know, the table name is used as the file kind.
 galaxy_data_manager_json:data_table	data_table	skos:exactMatch	refmeta:deployments.table	deployments[system=galaxy].table	semapv:ManualMappingCuration	rdf property	rdf property	
 galaxy_data_manager_json:value	value	skos:exactMatch	refmeta:deployments.key	deployments[system=galaxy].key	semapv:ManualMappingCuration	rdf property	rdf property	
 galaxy_data_manager_json:dbkey	dbkey	skos:exactMatch	refmeta:collection.labels.value	collection.labels[namespace=galaxy.dbkey].value	semapv:ManualMappingCuration	rdf property	rdf property	
 galaxy_data_manager_json:name	name	skos:exactMatch	refmeta:deployments.displayName	deployments[system=galaxy].displayName	semapv:ManualMappingCuration	rdf property	rdf property	
-galaxy_data_manager_json:path	path	skos:closeMatch	refmeta:copies.location	copies[0].location	semapv:ManualMappingCuration	rdf property	rdf property	Lossy: Relative to the job's output folder until Galaxy moves the file.
+galaxy_data_manager_json:path	path	skos:closeMatch	refmeta:copies.location	copies[0].location	semapv:ManualMappingCuration	rdf property	rdf property	Lossy: Points inside the job's output folder until Galaxy moves the file to its final place.
 galaxy_data_manager_json:path	path	skos:exactMatch	refmeta:deployments.location	deployments[system=galaxy].location	semapv:ManualMappingCuration	rdf property	rdf property	
 galaxy_data_manager_json:len_path	len_path	skos:exactMatch	refmeta:copies.location	copies[kind=len].location	semapv:ManualMappingCuration	rdf property	rdf property	
 galaxy_data_manager_json:version	version	skos:exactMatch	refmeta:copies.toolVersion	copies[0].toolVersion	semapv:ManualMappingCuration	rdf property	rdf property	

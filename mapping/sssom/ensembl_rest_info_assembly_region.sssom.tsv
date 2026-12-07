@@ -20,7 +20,7 @@
 subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	subject_type	object_type	comment
 ensembl_rest_info_assembly_region:length	length	skos:exactMatch	refmeta:sequences.length	sequences[0].length	semapv:ManualMappingCuration	rdf property	rdf property	
 ensembl_rest_info_assembly_region:assembly_name	assembly_name	skos:exactMatch	refmeta:assembly.labels.value	assembly.labels[namespace=ensembl].value	semapv:ManualMappingCuration	rdf property	rdf property	
-ensembl_rest_info_assembly_region:synonyms	synonyms	skos:closeMatch	refmeta:sequences.aliases	sequences[0].aliases	semapv:ManualMappingCuration	rdf property	rdf property	Value transformed (rekey). Lossy: Ensembl external_db names become refmeta namespaces.
+ensembl_rest_info_assembly_region:synonyms	synonyms	skos:closeMatch	refmeta:sequences.aliases	sequences[0].aliases	semapv:ManualMappingCuration	rdf property	rdf property	Value transformed (rekey). Lossy: Ensembl says which database each synonym comes from (external_db). refmeta uses that as the synonym's namespace.
 ensembl_rest_info_assembly_region:is_circular	is_circular	skos:exactMatch	refmeta:sequences.circular	sequences[0].circular	semapv:ManualMappingCuration	rdf property	rdf property	Value transformed (map).
 ensembl_rest_info_assembly_region:coordinate_system	coordinate_system	skos:exactMatch	sssom:NoTermFound		semapv:ManualMappingCuration	rdf property		chromosome or scaffold: Ensembl's coordinate system.
 ensembl_rest_info_assembly_region:assembly_exception_type	assembly_exception_type	skos:exactMatch	sssom:NoTermFound		semapv:ManualMappingCuration	rdf property		REF, or empty for alt and patch scaffolds; does not tell alt from patch.

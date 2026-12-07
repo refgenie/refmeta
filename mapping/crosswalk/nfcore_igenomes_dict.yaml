@@ -36,7 +36,7 @@ rules:
   core: copies[kind=fasta].location
   direction: both
   transform: null
-  lossy: Records where the dict was built (often another machine), not where the FASTA is now.
+  lossy: Says where the dict file was made (often on another computer), not where the FASTA is now.
   example: {native: 'file:C:\Genomes\Homo_sapiens\NCBI\GRCh38\Sequence\WholeGenomeFasta\genome.fa', core: 'file:C:\Genomes\Homo_sapiens\NCBI\GRCh38\Sequence\WholeGenomeFasta\genome.fa',
     file: examples/igenomes_dict_Homo_sapiens_NCBI_GRCh38.dict}
 - native: AS

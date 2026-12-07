@@ -14,8 +14,8 @@ rules:
   core: copies[kind=fasta].location
   direction: both
   transform: null
-  lossy: 'Free text: usually a path or URL, sometimes an assembly name (GRCh38, GRCh38.p14). Those still land in
-    location.'
+  lossy: 'Free text: usually a path or URL, sometimes an assembly name (GRCh38, GRCh38.p14). refmeta stores those names as a
+    location anyway.'
   example: {native: 'ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/technical/reference/GRCh38_reference_genome/GRCh38_full_analysis_set_plus_decoy_hla.fa',
     core: 'ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/technical/reference/GRCh38_reference_genome/GRCh38_full_analysis_set_plus_decoy_hla.fa',
     file: examples/vcf_header_1kg_phase3_GRCh38_chr22.vcf}

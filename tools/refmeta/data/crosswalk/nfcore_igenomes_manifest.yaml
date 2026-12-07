@@ -32,7 +32,7 @@ rules:
   core: collection.provider
   direction: both
   transform: null
-  lossy: 'The provider in the path does not tell the naming style: iGenomes NCBI/GRCh38 uses UCSC-style names.'
+  lossy: 'The provider folder does not tell you how sequences are named: iGenomes NCBI/GRCh38 uses UCSC-style names (chr1).'
   example: {native: NCBI, core: NCBI, file: examples/igenomes_manifest_anchors_excerpt.txt}
 - native: build
   core: collection.labels[namespace=igenomes].value

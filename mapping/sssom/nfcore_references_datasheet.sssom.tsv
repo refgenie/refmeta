@@ -19,11 +19,11 @@
 #- https://refgenie.github.io/refmeta/core/0.1/core.schema.json
 subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	subject_type	object_type	comment
 nfcore_references_datasheet:genome	genome	skos:exactMatch	refmeta:deployments.key	deployments[system=nfcore_references].key	semapv:ManualMappingCuration	rdf property	rdf property	
-nfcore_references_datasheet:genome	genome	skos:closeMatch	refmeta:collection.labels.value	collection.labels[namespace=nfcore].value	semapv:ManualMappingCuration	rdf property	rdf property	Lossy: A build name, not unique on its own (species + source + genome is).
+nfcore_references_datasheet:genome	genome	skos:closeMatch	refmeta:collection.labels.value	collection.labels[namespace=nfcore].value	semapv:ManualMappingCuration	rdf property	rdf property	Lossy: Not unique on its own; species, source and genome together are.
 nfcore_references_datasheet:species	species	skos:exactMatch	refmeta:assembly.taxon.name	assembly.taxon.name	semapv:ManualMappingCuration	rdf property	rdf property	Value transformed (replace).
 nfcore_references_datasheet:reference_source	reference_source	skos:exactMatch	refmeta:collection.provider	collection.provider	semapv:ManualMappingCuration	rdf property	rdf property	
 nfcore_references_datasheet:source	source	skos:exactMatch	refmeta:collection.provider	collection.provider	semapv:ManualMappingCuration	rdf property	rdf property	Older name of reference_source.
-nfcore_references_datasheet:reference_version	reference_version	skos:closeMatch	refmeta:assembly.accessions	assembly.accessions	semapv:ManualMappingCuration	rdf property	rdf property	Value transformed (accession). Lossy: Seen once (GCF_000001635.27 for mm39).
+nfcore_references_datasheet:reference_version	reference_version	skos:closeMatch	refmeta:assembly.accessions	assembly.accessions	semapv:ManualMappingCuration	rdf property	rdf property	Value transformed (accession). Lossy: Seen only once (GCF_000001635.27 for mm39).
 nfcore_references_datasheet:fasta	fasta	skos:exactMatch	refmeta:copies.location	copies[kind=fasta].location	semapv:ManualMappingCuration	rdf property	rdf property	
 nfcore_references_datasheet:fasta_fai	fasta_fai	skos:exactMatch	refmeta:copies.location	copies[kind=fai].location	semapv:ManualMappingCuration	rdf property	rdf property	
 nfcore_references_datasheet:fasta_dict	fasta_dict	skos:exactMatch	refmeta:copies.location	copies[kind=dict].location	semapv:ManualMappingCuration	rdf property	rdf property	

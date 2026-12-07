@@ -31,8 +31,8 @@ rules:
   transform: null
   lossy: null
   example: {native: f126cdf8a6e0c7f379d618ff66beb2da, core: f126cdf8a6e0c7f379d618ff66beb2da, file: examples/vcf_header_spec_example_VCFv4.5.vcf}
-- {native: URL, core: 'copies[kind=fasta].location', direction: both, transform: null, lossy: Per contig in VCF;
-    one location per record is kept., example: null, note: No example file sets this field.}
+- {native: URL, core: 'copies[kind=fasta].location', direction: both, transform: null, lossy: 'VCF gives a URL for each contig,
+      but refmeta keeps one file location per record.', example: null, note: No example file sets this field.}
 - native: assembly
   core: assembly.labels[namespace=vcf.assembly].value
   direction: both

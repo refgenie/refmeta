@@ -29,8 +29,8 @@ rules:
   direction: both
   transform:
     accession: {}
-  lossy: 'The accession the UCSC genome is linked to (GCF_000001405.40 for hg38), not proof that the sequence sets match:
-    hg38 keeps two fix patches that .40 lacks.'
+  lossy: 'The NCBI accession UCSC links to this genome (GCF_000001405.40 for hg38). The sequences may not match exactly: hg38
+    has two fix patches that .40 does not.'
   example:
     native: GCF_000001405.40
     core: {namespace: insdc.gcf, value: GCF_000001405.40}

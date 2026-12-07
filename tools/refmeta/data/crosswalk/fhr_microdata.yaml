@@ -16,17 +16,17 @@ rules:
   direction: both
   transform: null
   fallback: ['collection.aliases[namespace=refgenie].value', assembly.name]
-  lossy: FHR calls this the name of the genome. refgenie writes its collection name (hg38), the upstream examples
-    an assembly name. Kept as a non-unique label on the collection; on write, falls back to the refgenie alias,
-    then the assembly name.
+  lossy: 'FHR calls this ''the name of the genome'', but files fill it in differently: refgenie writes its own name (hg38),
+    the FHR examples an assembly name. So refmeta treats it as a name that may not be unique. When writing, refmeta uses the
+    refgenie name if there is one, else the assembly name.'
   example: {native: Synthetic human reference example, core: Synthetic human reference example, file: examples/upstream_example.microdata.fhr.html}
 - native: genomeSynonym
   core: collection.labels[namespace=fhr.synonym].value
   direction: both
   transform: null
   fallback: ['collection.labels[namespace=refgenie.synonym].value']
-  lossy: 'Level is unclear: refgenie writes collection aliases here (GRCh38 for hg38). Kept as non-unique labels
-    on the collection.'
+  lossy: 'It is not clear what this names: refgenie writes other names for the same FASTA here (GRCh38 for hg38). refmeta keeps
+    them as names that may not be unique.'
   example:
     native: &id001 [synthetic example]
     core: *id001
@@ -42,7 +42,7 @@ rules:
   direction: both
   transform:
     regex: {pattern: 'taxonomy:(\d+)$', as: integer, template: 'https://identifiers.org/taxonomy:{}'}
-  lossy: Only identifiers.org taxonomy URIs give a number; on write the URI is rebuilt in that form.
+  lossy: refmeta gets the taxon number only from identifiers.org taxonomy links. When writing, it builds the link in that form.
   example: {native: 'https://identifiers.org/taxonomy:9606', core: 9606, file: examples/upstream_example.microdata.fhr.html}
 - native: version
   core: assembly.version
@@ -114,8 +114,7 @@ rules:
   direction: both
   transform:
     accession: {other: unspecified}
-  lossy: FHR accessionID is any archive's id (the upstream example has PBARC, inherited from the 2022 field 'place');
-    refmeta treats it as the assembly accession.
+  lossy: FHR's accessionID can be an ID from any archive (the FHR example uses PBARC). refmeta treats it as the assembly's accession.
   example:
     native: PBARC
     core: {namespace: unspecified, value: PBARC}
@@ -253,14 +252,13 @@ rules:
   core: copies[kind=fasta].checksums.fhr
   direction: both
   transform: null
-  lossy: 'FHR checksum: SHA-512/256, base64, over the file without its checksum line. Not a plain file checksum
-    and not a refget digest.'
+  lossy: 'FHR''s own checksum: SHA-512/256 in base64, computed over the file minus the checksum line. It is not a normal file
+    checksum and not a refget digest, so it cannot be compared with either.'
   example: {native: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=, core: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=,
     file: examples/upstream_example.microdata.fhr.html}
-- {native: assemblySoftware, core: 'assembly.assemblySoftware[0].name', direction: to_core, transform: null, lossy: Legacy
-    single-string form; any version inside the string stays in the name. Read only; refmeta writes the object
-    form instead because an FHR record cannot hold both forms., example: null, note: No example file sets
-    this field.}
+- {native: assemblySoftware, core: 'assembly.assemblySoftware[0].name', direction: to_core, transform: null, lossy: 'The old
+      one-string form; any version number stays in the name. refmeta reads it but writes the newer form (name and version
+      apart), because an FHR record cannot hold both.', example: null, note: No example file sets this field.}
 - native: assemblySoftware[].name
   core: assembly.assemblySoftware[].name
   direction: both
@@ -308,7 +306,7 @@ rules:
   core: collection.digest
   direction: both
   transform: null
-  lossy: Supplied by the record's author and never verified; a seqcol_digests derivation on sequences may disagree.
+  lossy: Written by whoever made the record and never checked. The digest refmeta computes from the sequences may not match.
   example: {native: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA, core: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA, file: examples/upstream_example.microdata.fhr.html}
 unmapped:
 - {native: schema, reason: 'URL of the FHR schema the record follows: a property of the record format, not of the

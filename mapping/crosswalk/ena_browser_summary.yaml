@@ -47,7 +47,7 @@ rules:
   core: assembly.documentation
   direction: both
   transform: null
-  lossy: Holds HTML markup in some records; kept as text.
+  lossy: Some records contain HTML tags; refmeta keeps them as plain text.
   example: {native: The human reference assembly defines a standard upon which other whole genome studies are based.
       Providing the best representation of the human genome is ess..., core: The human reference assembly defines
       a standard upon which other whole genome studies are based. Providing the best representation of the human
@@ -90,7 +90,8 @@ rules:
   core: assembly.vitalStats.totalBasePairs
   direction: both
   transform: null
-  lossy: Counts every sequence including alt loci; NCBI's total excludes them.
+  lossy: Counts every sequence, including alt loci (alternate versions of some regions). NCBI's total leaves them out, so the
+    two numbers differ.
   example: {native: 3209286105, core: 3209286105, file: examples/browser_summary_GCA_000001405.15.json}
 - native: attributes.ungapped-length
   core: assembly.vitalStats.ungappedLength
@@ -102,7 +103,7 @@ rules:
   core: assembly.vitalStats.scaffoldN50
   direction: both
   transform: null
-  lossy: ENA does not say which N50 this is; it equals NCBI's scaffold N50 for GRCh38.
+  lossy: ENA does not say whether this is the contig or the scaffold N50. For GRCh38 it matches NCBI's scaffold N50.
   example: {native: 67794873, core: 67794873, file: examples/browser_summary_GCA_000001405.15.json}
 - native: attributes.scaffold-count
   core: assembly.vitalStats.numberScaffolds

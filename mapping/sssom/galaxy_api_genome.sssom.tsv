@@ -19,7 +19,7 @@
 #- https://refgenie.github.io/refmeta/core/0.1/core.schema.json
 subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	subject_type	object_type	comment
 galaxy_api_genome:id	id	skos:exactMatch	refmeta:collection.labels.value	collection.labels[namespace=galaxy.dbkey].value	semapv:ManualMappingCuration	rdf property	rdf property	
-galaxy_api_genome:chrom_info	chrom_info	skos:closeMatch	refmeta:sequences	sequences	semapv:ManualMappingCuration	rdf property	rdf property	Value transformed (rekey). Lossy: The API natural-sorts the names, so the order is not the .len file's order; a paged response holds only part of the list.
+galaxy_api_genome:chrom_info	chrom_info	skos:closeMatch	refmeta:sequences	sequences	semapv:ManualMappingCuration	rdf property	rdf property	Value transformed (rekey). Lossy: The API sorts the names (chr1, chr2, ... chr10), so the order is not the .len file's order. A paged response holds only part of the list.
 galaxy_api_genome:reference	reference	skos:exactMatch	sssom:NoTermFound		semapv:ManualMappingCuration	rdf property		Whether the server can serve sequence for the dbkey (a twobit entry exists); server capability.
 galaxy_api_genome:prev_chroms	prev_chroms	skos:exactMatch	sssom:NoTermFound		semapv:ManualMappingCuration	rdf property		Paging flag.
 galaxy_api_genome:next_chroms	next_chroms	skos:exactMatch	sssom:NoTermFound		semapv:ManualMappingCuration	rdf property		Paging flag.

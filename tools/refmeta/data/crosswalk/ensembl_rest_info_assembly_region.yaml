@@ -31,7 +31,7 @@ rules:
       keys: {dbname: namespace, name: value}
       values:
         namespace: {UCSC: ucsc, INSDC: insdc, RefSeq_genomic: refseq}
-  lossy: Ensembl external_db names become refmeta namespaces.
+  lossy: Ensembl says which database each synonym comes from (external_db). refmeta uses that as the synonym's namespace.
   example:
     native:
     - {dbname: INSDC, name: CM000663.2}

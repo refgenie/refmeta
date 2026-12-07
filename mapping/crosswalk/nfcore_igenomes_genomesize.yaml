@@ -45,7 +45,7 @@ rules:
     map:
       values: {Autosome: Chromosome, Allosome: Chromosome, Mitochondria: Mitochondrion}
       other: drop
-  lossy: Contig and Unknown give no value; autosome and sex-chromosome are not kept apart.
+  lossy: Contig and Unknown give no value. Autosomes and sex chromosomes are not told apart.
   example: {native: Autosome, core: Chromosome, file: examples/igenomes_GenomeSize_Homo_sapiens_NCBI_GRCh38.xml}
 - native: genomeName
   core: collection.description

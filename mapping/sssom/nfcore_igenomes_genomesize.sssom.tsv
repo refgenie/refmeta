@@ -22,7 +22,7 @@ nfcore_igenomes_genomesize:contigName	contigName	skos:exactMatch	refmeta:sequenc
 nfcore_igenomes_genomesize:totalBases	totalBases	skos:exactMatch	refmeta:sequences.length	sequences[].length	semapv:ManualMappingCuration	rdf property	rdf property	
 nfcore_igenomes_genomesize:md5	md5	skos:exactMatch	refmeta:sequences.md5	sequences[].md5	semapv:ManualMappingCuration	rdf property	rdf property	
 nfcore_igenomes_genomesize:knownBases	knownBases	skos:exactMatch	refmeta:sequences.ungappedLength	sequences[].ungappedLength	semapv:ManualMappingCuration	rdf property	rdf property	
-nfcore_igenomes_genomesize:type	type	skos:closeMatch	refmeta:sequences.molecule	sequences[].molecule	semapv:ManualMappingCuration	rdf property	rdf property	Used only to core. Value transformed (map). Lossy: Contig and Unknown give no value; autosome and sex-chromosome are not kept apart.
+nfcore_igenomes_genomesize:type	type	skos:closeMatch	refmeta:sequences.molecule	sequences[].molecule	semapv:ManualMappingCuration	rdf property	rdf property	Used only to core. Value transformed (map). Lossy: Contig and Unknown give no value. Autosomes and sex chromosomes are not told apart.
 nfcore_igenomes_genomesize:genomeName	genomeName	skos:exactMatch	refmeta:collection.description	collection.description	semapv:ManualMappingCuration	rdf property	rdf property	
 nfcore_igenomes_genomesize:build	build	skos:exactMatch	refmeta:collection.labels.value	collection.labels[namespace=igenomes].value	semapv:ManualMappingCuration	rdf property	rdf property	
 nfcore_igenomes_genomesize:species	species	skos:exactMatch	refmeta:assembly.taxon.name	assembly.taxon.name	semapv:ManualMappingCuration	rdf property	rdf property	Value transformed (replace).

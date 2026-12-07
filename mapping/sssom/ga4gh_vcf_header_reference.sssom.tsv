@@ -18,7 +18,7 @@
 #- https://samtools.github.io/hts-specs/VCFv4.5.pdf
 #- https://refgenie.github.io/refmeta/core/0.1/core.schema.json
 subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	subject_type	object_type	comment
-ga4gh_vcf_header_reference:reference	reference	skos:closeMatch	refmeta:copies.location	copies[kind=fasta].location	semapv:ManualMappingCuration	rdf property	rdf property	Lossy: Free text: usually a path or URL, sometimes an assembly name (GRCh38, GRCh38.p14). Those still land in location.
+ga4gh_vcf_header_reference:reference	reference	skos:closeMatch	refmeta:copies.location	copies[kind=fasta].location	semapv:ManualMappingCuration	rdf property	rdf property	Lossy: Free text: usually a path or URL, sometimes an assembly name (GRCh38, GRCh38.p14). refmeta stores those names as a location anyway.
 ga4gh_vcf_header_reference:reference.ID	reference.ID	skos:exactMatch	refmeta:assembly.name	assembly.name	semapv:ManualMappingCuration	rdf property	rdf property	
 ga4gh_vcf_header_reference:reference.accession	reference.accession	skos:exactMatch	refmeta:assembly.accessions	assembly.accessions	semapv:ManualMappingCuration	rdf property	rdf property	Value transformed (accession).
 ga4gh_vcf_header_reference:reference.URL	reference.URL	skos:exactMatch	refmeta:assembly.accessions.url	assembly.accessions[0].url	semapv:ManualMappingCuration	rdf property	rdf property	

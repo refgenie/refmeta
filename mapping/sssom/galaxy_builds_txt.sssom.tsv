@@ -18,5 +18,5 @@
 #- https://refgenie.github.io/refmeta/core/0.1/core.schema.json
 subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	subject_type	object_type	comment
 galaxy_builds_txt:dbkey	dbkey	skos:exactMatch	refmeta:deployments.key	deployments[system=galaxy,table=builds].key	semapv:ManualMappingCuration	rdf property	rdf property	
-galaxy_builds_txt:dbkey	dbkey	skos:closeMatch	refmeta:collection.labels.value	collection.labels[namespace=galaxy.dbkey].value	semapv:ManualMappingCuration	rdf property	rdf property	Lossy: A dbkey names a build, which can cover several sequence collections (hg38, hg38canon and hg38female all have dbkey hg38).
+galaxy_builds_txt:dbkey	dbkey	skos:closeMatch	refmeta:collection.labels.value	collection.labels[namespace=galaxy.dbkey].value	semapv:ManualMappingCuration	rdf property	rdf property	Lossy: Not unique: several different FASTA files can share one dbkey. For example, Galaxy's hg38, hg38canon and hg38female all have dbkey hg38.
 galaxy_builds_txt:display_name	display_name	skos:exactMatch	refmeta:deployments.displayName	deployments[system=galaxy,table=builds].displayName	semapv:ManualMappingCuration	rdf property	rdf property	

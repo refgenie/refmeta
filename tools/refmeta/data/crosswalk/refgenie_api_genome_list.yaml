@@ -61,7 +61,7 @@ rules:
   core: collection.provider
   direction: both
   transform: null
-  lossy: Values are not normalized (ncbi, Ensembl, UCSC).
+  lossy: Spelling is not consistent (ncbi, Ensembl, UCSC).
   example: {native: ncbi, core: ncbi, file: examples/api_genomes_list_alias_hg38.json}
 - native: assembly_accession
   core: assembly.accessions

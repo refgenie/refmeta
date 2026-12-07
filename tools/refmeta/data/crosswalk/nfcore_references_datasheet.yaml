@@ -21,7 +21,7 @@ rules:
   core: collection.labels[namespace=nfcore].value
   direction: both
   transform: null
-  lossy: A build name, not unique on its own (species + source + genome is).
+  lossy: Not unique on its own; species, source and genome together are.
   example: {native: GRCh38, core: GRCh38, file: examples/datasheet_igenomes_NCBI_GRCh38.yml}
 - native: species
   core: assembly.taxon.name
@@ -48,7 +48,7 @@ rules:
   direction: both
   transform:
     accession: {}
-  lossy: Seen once (GCF_000001635.27 for mm39).
+  lossy: Seen only once (GCF_000001635.27 for mm39).
   example:
     native: GCF_000001635.27
     core: {namespace: insdc.gcf, value: GCF_000001635.27}

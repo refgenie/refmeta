@@ -31,7 +31,7 @@ ena_portal_assembly:last_updated	last_updated	skos:exactMatch	refmeta:provenance
 ena_portal_assembly:genome_representation	genome_representation	skos:exactMatch	refmeta:assembly.representation	assembly.representation	semapv:ManualMappingCuration	rdf property	rdf property	
 ena_portal_assembly:center_name	center_name	skos:exactMatch	refmeta:assembly.submitter	assembly.submitter	semapv:ManualMappingCuration	rdf property	rdf property	
 ena_portal_assembly:assembly_level	assembly_level	skos:exactMatch	refmeta:assembly.level	assembly.level	semapv:ManualMappingCuration	rdf property	rdf property	
-ena_portal_assembly:first_created	first_created	skos:closeMatch	refmeta:assembly.releaseDate	assembly.releaseDate	semapv:ManualMappingCuration	rdf property	rdf property	Lossy: ENA's first-created date, a few days after NCBI's release date.
+ena_portal_assembly:first_created	first_created	skos:closeMatch	refmeta:assembly.releaseDate	assembly.releaseDate	semapv:ManualMappingCuration	rdf property	rdf property	Lossy: The date ENA first created the record, usually a few days after NCBI's release date.
 ena_portal_assembly:strain	strain	skos:exactMatch	refmeta:assembly.taxon.strain	assembly.taxon.strain	semapv:ManualMappingCuration	rdf property	rdf property	
 ena_portal_assembly:cultivar	cultivar	skos:exactMatch	refmeta:assembly.taxon.strain	assembly.taxon.strain	semapv:ManualMappingCuration	rdf property	rdf property	
 ena_portal_assembly:scientific_name	scientific_name	skos:exactMatch	refmeta:assembly.taxon.name	assembly.taxon.name	semapv:ManualMappingCuration	rdf property	rdf property	
@@ -39,7 +39,7 @@ ena_portal_assembly:tax_id	tax_id	skos:exactMatch	refmeta:assembly.taxon.id	asse
 ena_portal_assembly:study_accession	study_accession	skos:exactMatch	refmeta:assembly.bioproject	assembly.bioproject	semapv:ManualMappingCuration	rdf property	rdf property	
 ena_portal_assembly:platform	platform	skos:exactMatch	refmeta:assembly.instrument	assembly.instrument	semapv:ManualMappingCuration	rdf property	rdf property	Value transformed (split).
 ena_portal_assembly:coverage	coverage	skos:exactMatch	refmeta:assembly.vitalStats.coverage	assembly.vitalStats.coverage	semapv:ManualMappingCuration	rdf property	rdf property	
-ena_portal_assembly:base_count	base_count	skos:closeMatch	refmeta:assembly.vitalStats.totalBasePairs	assembly.vitalStats.totalBasePairs	semapv:ManualMappingCuration	rdf property	rdf property	Lossy: Counts every sequence including alt loci.
+ena_portal_assembly:base_count	base_count	skos:closeMatch	refmeta:assembly.vitalStats.totalBasePairs	assembly.vitalStats.totalBasePairs	semapv:ManualMappingCuration	rdf property	rdf property	Lossy: Counts every sequence, including alt loci (alternate versions of some regions).
 ena_portal_assembly:accession	accession	skos:exactMatch	sssom:NoTermFound		semapv:ManualMappingCuration	rdf property		The unversioned chain (GCA_000001405); assembly_set_accession is the versioned id.
 ena_portal_assembly:experimental_factor	experimental_factor	skos:exactMatch	sssom:NoTermFound		semapv:ManualMappingCuration	rdf property		Sample or environment field from the portal's fields=all; sample metadata is out of scope.
 ena_portal_assembly:sequence_accession	sequence_accession	skos:exactMatch	sssom:NoTermFound		semapv:ManualMappingCuration	rdf property		Partial list of sequence accessions (67 of 455 for GRCh38).

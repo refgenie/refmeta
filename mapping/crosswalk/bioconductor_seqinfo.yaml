@@ -38,6 +38,7 @@ rules:
   core: collection.labels[namespace=bioconductor].value
   direction: both
   transform: null
-  lossy: Per sequence in Seqinfo; a Seqinfo mixing genomes keeps the first and lists the rest in conflicts.
+  lossy: Seqinfo stores a genome name for every sequence. If they differ, refmeta keeps the first and sets the others aside
+    as conflicts.
   example: {native: hg38, core: hg38, file: examples/constructed/seqinfo_hg38.tsv}
 unmapped: []

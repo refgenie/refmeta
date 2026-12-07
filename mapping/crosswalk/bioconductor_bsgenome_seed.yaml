@@ -54,7 +54,8 @@ rules:
   direction: both
   transform:
     date: {format: '%Y/%m/%d'}
-  lossy: Free text; only YYYY/MM/DD values convert. Others (April 2011, 2013-12-17) stay in extras.
+  lossy: Free text. Only dates written as YYYY/MM/DD are converted; others (April 2011, 2013-12-17) are kept as written, under
+    extras.
   example: {native: 2023/01/31, core: '2023-01-31', file: examples/bsgenome_seed_BSgenome.Hsapiens.UCSC.hg38-seed}
 - native: release_name
   core: assembly.description
@@ -66,7 +67,7 @@ rules:
   core: copies[0].location
   direction: both
   transform: null
-  lossy: Often a download directory, not one file.
+  lossy: Often a download folder, not a single file.
   example: {native: 'https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/p14/', core: 'https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/p14/',
     file: examples/bsgenome_seed_BSgenome.Hsapiens.UCSC.hg38-seed}
 unmapped:

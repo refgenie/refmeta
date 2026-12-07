@@ -35,8 +35,8 @@ rules:
   direction: to_core
   transform:
     regex: {pattern: '\(([^/()]+)/[^/()]+\)$'}
-  lossy: Pulls 'GRCh38' out of 'Dec. 2013 (GRCh38/hg38)'. For yeast it gives SacCer_Apr2011, UCSC's own label, so
-    it is kept as a label, not as assembly.name.
+  lossy: refmeta pulls 'GRCh38' out of 'Dec. 2013 (GRCh38/hg38)'. For yeast this gives SacCer_Apr2011, which is UCSC's own name,
+    so refmeta keeps it as a name that may not be unique, not as the official assembly name.
   example: {native: Dec. 2013 (GRCh38/hg38), core: GRCh38, file: examples/api_list_ucscGenomes_hg38_sacCer3.json}
 - native: nibPath
   core: deployments[system=ucsc,table=dbDb].location
@@ -69,7 +69,7 @@ rules:
   transform:
   - regex: {pattern: '\((GC[AF]_\d{9}\.\d+)\)'}
   - accession: {}
-  lossy: The accession sits in free text; only GCA_/GCF_ forms in parentheses are found.
+  lossy: The accession is buried in free text; refmeta only finds GCA_ or GCF_ accessions written in parentheses.
   example:
     native: GRCh38 Genome Reference Consortium Human Reference 38 (GCA_000001405.15)
     core: {namespace: insdc.gca, value: GCA_000001405.15}

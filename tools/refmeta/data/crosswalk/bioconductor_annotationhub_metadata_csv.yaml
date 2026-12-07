@@ -28,7 +28,7 @@ rules:
   core: assembly.taxon.name
   direction: both
   transform: null
-  lossy: Validated against GenomeInfoDbData; may include the strain.
+  lossy: Checked against Bioconductor's list of species names (GenomeInfoDbData). May include the strain.
   example: {native: Homo sapiens, core: Homo sapiens, file: examples/annotationhub_metadata_EpiTxDb.Hs.hg38_metadata-snoRNA-targets.csv}
 - native: TaxonomyId
   core: assembly.taxon.id
@@ -53,7 +53,7 @@ rules:
   core: deployments[system=annotationhub].location
   direction: both
   transform: null
-  lossy: Relative to the hub bucket (or Location_Prefix).
+  lossy: A path inside the AnnotationHub storage, not a full address. Put Location_Prefix in front of it to get the full address.
   example: {native: EpiTxDb.Hs.hg38/snoRNA.targets.hg38.fa, core: EpiTxDb.Hs.hg38/snoRNA.targets.hg38.fa, file: examples/annotationhub_metadata_EpiTxDb.Hs.hg38_metadata-snoRNA-targets.csv}
 unmapped:
 - {native: Description, reason: Free text.}

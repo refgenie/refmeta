@@ -32,7 +32,8 @@ rules:
     map:
       values: {'true': assembled-molecule}
       other: drop
-  lossy: Only TRUE maps (to assembled-molecule); FALSE says only 'not assembled' and gives no role.
+  lossy: TRUE means the sequence is a chromosome (role assembled-molecule). FALSE only says it is not one, without saying what
+    it is, so refmeta leaves the role empty.
   example: {native: true, core: assembled-molecule, file: examples/chrominfo_ucsc_hg38.tab}
 - native: circular
   core: sequences[].circular

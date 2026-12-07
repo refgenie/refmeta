@@ -19,7 +19,7 @@ rules:
     map:
       values: {all_fasta: fasta, fasta_indexes: fasta, bwa_mem_indexes: bwa_index, bowtie2_indexes: bowtie2_index,
         rnastar_index2x_versioned: star_index, twobit: 2bit, __dbkeys__: len}
-  lossy: Tables not in the list pass their own name through as the kind.
+  lossy: For a table refmeta does not know, the table name is used as the file kind.
   example: {native: all_fasta, core: fasta, file: examples/usegalaxy_org_api_tool_data_all_fasta.excerpt.json}
 - native: name
   core: deployments[system=galaxy].table

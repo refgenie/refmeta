@@ -19,7 +19,8 @@ rules:
   core: assembly.labels[namespace=ena.chain].value
   direction: both
   transform: null
-  lossy: The unversioned accession chain; it names every version, so it is a label.
+  lossy: The accession without its version number (GCA_000001405). It stands for every version, so it does not point to one
+    exact assembly.
   example: {native: GCA_000001405, core: GCA_000001405, file: examples/portal_sequence_GCA_000001405.15.tsv}
 - native: sequence_accession
   core: sequences[].aliases[namespace=insdc].value

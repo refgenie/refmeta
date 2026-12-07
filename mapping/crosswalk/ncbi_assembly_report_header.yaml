@@ -30,7 +30,7 @@ rules:
   direction: to_core
   transform:
     regex: {pattern: '^(.*?)(?: \([^()]*\))?$'}
-  lossy: Drops the common name in parentheses; includes the strain for strain-level taxa.
+  lossy: Drops the common name in parentheses. Includes the strain when the organism is a specific strain.
   example: {native: Homo sapiens (human), core: Homo sapiens, file: examples/ftp_GCA_000001405.15_GRCh38_assembly_report.txt}
 - native: Organism name
   core: assembly.taxon.commonName
@@ -67,7 +67,7 @@ rules:
   core: assembly.labels[namespace=ucsc].value
   direction: both
   transform: null
-  lossy: In practice UCSC's name for the assembly; a label.
+  lossy: In practice this is UCSC's name for the assembly (hg38). It may not be unique.
   example:
     native: &id001 [hg38]
     core: *id001
@@ -123,7 +123,7 @@ rules:
   direction: both
   transform:
     regex: {pattern: =(.*)$, template: 'strain={}'}
-  lossy: Keeps the value after '='; on write the tag is always 'strain'.
+  lossy: Keeps the part after '='. When writing, the tag is always 'strain'.
   example: {native: strain=S288C, core: S288C, file: examples/ftp_GCA_000146045.2_R64_assembly_report.txt}
 - native: Isolate
   core: assembly.taxon.strain

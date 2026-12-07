@@ -18,7 +18,7 @@ rules:
     map:
       values: {all_fasta: fasta, fasta_indexes: fasta, bwa_mem_indexes: bwa_index, bowtie2_indexes: bowtie2_index,
         rnastar_index2x_versioned: star_index, twobit: 2bit, __dbkeys__: len}
-  lossy: Tables not in the list pass their own name through as the kind.
+  lossy: For a table refmeta does not know, the table name is used as the file kind.
   example: {native: all_fasta, core: fasta, file: examples/constructed/dm_fetch_genome_all_fasta_hg38canon.data_manager_json}
 - native: data_table
   core: deployments[system=galaxy].table
@@ -49,7 +49,7 @@ rules:
   core: copies[0].location
   direction: both
   transform: null
-  lossy: Relative to the job's output folder until Galaxy moves the file.
+  lossy: Points inside the job's output folder until Galaxy moves the file to its final place.
   example: {native: hg38canon.fa, core: hg38canon.fa, file: examples/constructed/dm_fetch_genome_all_fasta_hg38canon.data_manager_json}
 - native: path
   core: deployments[system=galaxy].location

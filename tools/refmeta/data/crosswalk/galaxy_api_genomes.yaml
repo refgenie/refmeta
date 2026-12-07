@@ -19,7 +19,7 @@ rules:
   core: collection.labels[namespace=galaxy.dbkey].value
   direction: both
   transform: null
-  lossy: A dbkey can cover several sequence collections.
+  lossy: 'Not unique: one dbkey can stand for several different FASTA files.'
   example: {native: '?', core: '?', file: examples/usegalaxy_org_api_genomes.excerpt.json}
 - native: '[0]'
   core: deployments[system=galaxy,table=builds].displayName

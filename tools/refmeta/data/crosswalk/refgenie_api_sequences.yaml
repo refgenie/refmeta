@@ -76,7 +76,7 @@ rules:
   transform:
     map:
       values: {name: refgenie}
-  lossy: RefgetStore namespace 'name' becomes refmeta namespace 'refgenie'; other store namespaces pass through.
+  lossy: The RefgetStore namespace 'name' becomes 'refgenie'; other namespaces stay as they are.
   example:
     native: [name, name, name]
     core: [refgenie, refgenie, refgenie]

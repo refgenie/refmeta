@@ -42,9 +42,9 @@ rules:
     core: [SQ.Ya6Rs7DHhDeg7YaOSg1EoNi3U_nQ9SvO, SQ.pnAqCRBrTsUoBghSD1yp_jXWSmlbdh4g, SQ.Zu7h9AggXxhTaGVsy7h_EZSChSZGcmgX]
     file: examples/seqcol_level2_hg38_EiFob05aCWgVU_B_Ae0cypnQut3cxUP1.json
     truncated: true
-- {native: accessions, core: 'sequences[].aliases[namespace=accession].value', direction: both, transform: null,
-  lossy: 'refgenie custom attribute; the accession authority (insdc or refseq) is not stated, so the namespace is
-    the generic ''accession''.', example: null, note: No example file sets this field.}
+- {native: accessions, core: 'sequences[].aliases[namespace=accession].value', direction: both, transform: null, lossy: 'An
+      extra field added by refgenie. It does not say whether the accession is from INSDC or RefSeq, so the namespace is the
+      general ''accession''.', example: null, note: No example file sets this field.}
 - {native: name_length_pairs, compute: seqcol_name_length_pairs, direction: from_core, transform: null, lossy: null,
   example: null, note: Rebuilt on write; never read.}
 - {native: sorted_name_length_pairs, compute: seqcol_sorted_name_length_pairs, direction: from_core, transform: null,

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>refmeta</title>
-<meta name="description" content="Reference genome metadata from Galaxy, refgenie, FHR, NCBI, ENA, Ensembl, UCSC, nf-core, Bioconductor and GA4GH, side by side, mapped onto one shared model.">
+<meta name="description" content="Reference genome metadata from Galaxy, refgenie, FHR, NCBI, ENA, Ensembl, UCSC, nf-core, Bioconductor and GA4GH, side by side, with the refmeta field each one matches.">
 <style>
 :root {
   color-scheme: light;
@@ -19,6 +19,7 @@
   --accent-strong: #165770;
   --accent-soft: #e1eff4;
   --warn: #7f5300;
+  --warn-soft: #fff4da;
   --code-bg: #f3f4f7;
   --focus: #2b7fff;
   --lv-assembly: #6a4fb8;
@@ -45,6 +46,7 @@
     --accent-strong: #84cbe3;
     --accent-soft: #15313b;
     --warn: #f1c46a;
+    --warn-soft: #2f2610;
     --code-bg: #12171d;
     --focus: #6aa7ff;
     --lv-assembly: #a891ff;
@@ -131,7 +133,9 @@ td.cell-src { font-family: var(--mono); font-size: 0.82rem; }
 .none { color: var(--border-strong); }
 .qual { display: inline-block; font-family: var(--mono); font-size: 0.78rem; padding: 0 6px; border-radius: 4px;
   background: var(--code-bg); border: 1px solid var(--border); }
-.lossy { display: block; font-size: 0.82rem; color: var(--warn); }
+.lossy { display: block; font-size: 0.82rem; }
+.note-label { display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+  padding: 0 6px; margin-right: 6px; border-radius: 4px; background: var(--warn-soft); color: var(--warn); }
 .note { display: block; font-size: 0.82rem; color: var(--muted); }
 
 /* detail views */
@@ -193,7 +197,7 @@ footer { color: var(--muted); font-size: 0.85rem; padding-top: 24px; padding-bot
       <a href="https://github.com/refgenie/refmeta">GitHub</a>
     </nav>
     <h1>Reference genome metadata</h1>
-    <p class="lede" id="lede">How 10 sources describe a reference genome, mapped onto one shared model.
+    <p class="lede" id="lede">How 10 sources describe a reference genome, side by side, with the refmeta field each term matches.
       New here? Read <a href="#model">the model</a> first.</p>
   </div>
 </header>
@@ -201,7 +205,7 @@ footer { color: var(--muted); font-size: 0.85rem; padding-top: 24px; padding-bot
 <main class="wrap">
   <div id="list-controls" hidden>
     <nav class="switch" aria-label="List">
-      <a id="sw-fields" href="#fields">Core fields</a>
+      <a id="sw-fields" href="#fields">refmeta fields</a>
       <a id="sw-formats" href="#formats">Formats</a>
     </nav>
     <div class="controls">
@@ -220,7 +224,7 @@ footer { color: var(--muted); font-size: 0.85rem; padding-top: 24px; padding-bot
 <footer class="wrap">
   Built from <code>sources/*/fields.json</code>, <code>mapping/crosswalk/</code>, <code>mapping/core.schema.json</code>
   and <code>mapping/namespaces.yaml</code> in <a href="https://github.com/refgenie/refmeta">refgenie/refmeta</a>.
-  This is a draft: the <a href="https://github.com/refgenie/refmeta/blob/master/REVIEW.md">review</a> lists mappings
+  This is a draft: the <a href="https://github.com/refgenie/refmeta/blob/master/REVIEW.md">review</a> lists matches
   that are wrong or doubtful.
 </footer>
 
@@ -229,14 +233,24 @@ footer { color: var(--muted); font-size: 0.85rem; padding-top: 24px; padding-bot
 "use strict";
 const D = window.REFMETA_TERMS;
 const LEVELS = {
-  assembly: {title: "Assembly", what: "what an archive registered", example: "GRCh38", id: "accession (GCA_000001405.15)"},
-  collection: {title: "Collection", what: "one exact list of named sequences", example: "hg38, hg38_primary, Ensembl-named GRCh38", id: "seqcol digest"},
-  sequence: {title: "Sequence", what: "one sequence", example: "chr1 of GRCh38", id: "refget digest or md5"},
-  copy: {title: "Copy", what: "one file somewhere", example: "UCSC hg38.fa, an S3 copy", id: "location + file checksum"},
-  deployment: {title: "Deployment", what: "an entry in a system that uses the files", example: "a Galaxy data table row", id: "system + key"},
-  provenance: {title: "Provenance", what: "who says so, and when"},
-  other: {title: "Other", what: "native terms that belong to no level: annotation, sample metadata, tool settings"},
+  assembly: {title: "Assembly", what: "the genome as an archive such as NCBI registered it", example: "GRCh38", id: "accession (GCA_000001405.15)"},
+  collection: {title: "Collection", what: "one exact set of named sequences, such as the chromosomes in one FASTA file", example: "hg38, hg38_primary, Ensembl-named GRCh38", id: "seqcol digest"},
+  sequence: {title: "Sequence", what: "one sequence, such as chr1", example: "chr1 of GRCh38", id: "refget digest or md5"},
+  copy: {title: "Copy", what: "one file you can download", example: "UCSC hg38.fa, an S3 copy", id: "location + file checksum"},
+  deployment: {title: "Deployment", what: "how a tool such as Galaxy, refgenie or UCSC lists the genome", example: "a Galaxy data table row", id: "system + key"},
+  provenance: {title: "Provenance", what: "who made the record, and when"},
+  other: {title: "Other", what: "source terms that belong to no level, such as gene annotation, sample details and tool settings"},
 };
+// "system=galaxy, table=builds" -> "system: galaxy, table: builds"; a bare word is a namespace
+function qualText(q) {
+  if (q.startsWith("computed: ")) return "computed by refmeta from the sequences";
+  return q.split(", ").map((p) => {
+    const i = p.indexOf("=");
+    if (i < 0) return "namespace: " + p;
+    const k = p.slice(0, i), v = p.slice(i + 1);
+    return ({kind: "file", molecule: "sequence"}[k] || k) + ": " + v;
+  }).join(", ");
+}
 const $ = (id) => document.getElementById(id);
 
 function h(tag, attrs, ...kids) {
@@ -255,7 +269,7 @@ function h(tag, attrs, ...kids) {
 }
 const safeUrl = (u) => (typeof u === "string" && /^https?:\/\//.test(u) ? u : null);
 const ext = (href, text, title) => safeUrl(href) ? h("a", {href, target: "_blank", rel: "noopener", title}, text) : null;
-const firstSentence = (s) => { const m = /^(.+?[.;])(\s|$)/.exec(s || ""); return m ? m[1] : (s || ""); };
+const firstSentence = (s) => { const m = /^(.+?(?<!\be\.g|\bi\.e)[.;])(\s|$)/.exec(s || ""); return m ? m[1] : (s || ""); };
 const lvStyle = (lv) => `--lv: var(--lv-${lv || "other"})`;
 const plural = (n, word, many) => `${n.toLocaleString()} ${n === 1 ? word : (many || word + "s")}`;
 const noEmail = (s) => (s || "").replace(/\s*<[^>]*@[^>]*>/g, "").replace(/\s*\S+@\S+\.\S+/g, "");
@@ -321,19 +335,21 @@ const groupRow = (n, lv, title, what) => h("tr", {class: "group", style: lvStyle
 const fieldLink = (path) => h("a", {class: "mono", href: hashFor("field", path)}, path);
 const formatLink = (fid) => h("a", {class: "mono", href: hashFor("format", fid, {q: "", level: ""})}, fid);
 function mappingNotes(m) {
-  return [m.q ? h("span", {class: "qual", title: "Namespace or condition"}, m.q) : null,
-    m.dir !== "both" ? h("span", {class: "note"}, m.dir === "to_core" ? "Read only" : "Write only") : null,
-    m.lossy ? h("span", {class: "lossy"}, "Loses: " + m.lossy) : null];
+  return [m.q ? h("span", {class: "qual", title: "Where in the refmeta field this value goes"}, qualText(m.q)) : null,
+    m.dir !== "both" ? h("span", {class: "note"}, m.dir === "to_core"
+      ? "One way: read from this format, not written back to it"
+      : "One way: written to this format, not read from it") : null,
+    m.lossy ? h("span", {class: "lossy"}, h("span", {class: "note-label"}, "Note"), m.lossy) : null];
 }
 const defnCell = (t) => h("td", {class: "defn"}, t.d || h("span", {class: "muted"}, "(no definition)"),
   t.n ? h("span", {class: "note"}, t.n) : null);
 
-// ---- view: core fields (one row per core field, grouped by level)
+// ---- view: refmeta fields (one row per refmeta field, grouped by level)
 function renderFields(out) {
   const ws = words(S.q);
   const picked = allSources() ? [] : [...S.sources].sort();
   const matrix = picked.length >= 1 && picked.length <= 4;
-  const headers = ["Core field", "What it is", ...(matrix ? picked : []), "Sources", "Native terms"];
+  const headers = ["refmeta field", "What it is", ...(matrix ? picked : []), "Sources", "Source terms"];
   const nums = [headers.length - 2, headers.length - 1];
   const rows = [];
   let nFields = 0;
@@ -366,15 +382,15 @@ function renderFields(out) {
     if (un.length) {
       for (const t of un) shown.add(t);
       group.push(h("tr", {class: "unmapped"},
-        h("td", null, h("a", {href: hashFor("unmapped", lv)}, "Not in the core model")),
-        h("td", null, "Native terms at this level that no core field holds"),
+        h("td", null, h("a", {href: hashFor("unmapped", lv)}, "Not covered by refmeta")),
+        h("td", null, "Source terms at this level that no refmeta field holds"),
         matrix ? picked.map(() => h("td", null)) : [], h("td", {class: "num"}, ""),
         h("td", {class: "num"}, un.length.toLocaleString())));
     }
     if (!group.length) continue;
     rows.push(groupRow(headers.length, lv, LEVELS[lv].title, LEVELS[lv].what), ...group);
   }
-  $("summary").textContent = `${plural(nFields, "core field")}, ${plural(shown.size, "native term")}` +
+  $("summary").textContent = `${plural(nFields, "refmeta field")}, ${plural(shown.size, "source term")}` +
     (ws.length ? ` matching “${S.q.trim()}”` : "") + "." +
     (picked.length > 4 ? " Pick up to 4 sources to compare their term names side by side." : "");
   add(out, rows.length ? table(headers, rows, nums, true) : empty());
@@ -383,7 +399,7 @@ function renderFields(out) {
 // ---- view: formats (one row per format, grouped by source)
 function renderFormats(out) {
   const ws = words(S.q);
-  const headers = ["Format", "What it is", "Native terms", "Mapped"];
+  const headers = ["Format", "What it is", "Source terms", "Matched"];
   const rows = [];
   let nFormats = 0, nTerms = 0;
   for (const [src, info] of Object.entries(D.sources)) {
@@ -400,11 +416,11 @@ function renderFormats(out) {
         h("td", {class: "fmt"}, formatLink(fid)),
         h("td", null, firstSentence(f.description)),
         h("td", {class: "num"}, ws.length && terms.length !== all.length ? `${terms.length} of ${all.length}` : all.length.toLocaleString()),
-        h("td", {class: "num"}, f.crosswalk ? `${mapped} (${Math.round(100 * mapped / all.length)}%)` : "no mapping")));
+        h("td", {class: "num"}, f.crosswalk ? `${mapped} (${Math.round(100 * mapped / all.length)}%)` : "no match file")));
     }
     if (group.length) rows.push(groupRow(headers.length, "other", info.title), ...group);
   }
-  $("summary").textContent = `${plural(nFormats, "format")}, ${plural(nTerms, "native term")}` +
+  $("summary").textContent = `${plural(nFormats, "format")}, ${plural(nTerms, "source term")}` +
     (ws.length ? ` matching “${S.q.trim()}”` : "") + ".";
   add(out, rows.length ? table(headers, rows, [2, 3], true) : empty());
 }
@@ -413,7 +429,7 @@ const empty = () => h("div", {class: "empty"}, "Nothing matches. Try another wor
 
 // ---- detail views
 function backLink() {
-  return h("a", {class: "back", href: lastList}, lastList.startsWith("#formats") ? "← All formats" : "← All core fields");
+  return h("a", {class: "back", href: lastList}, lastList.startsWith("#formats") ? "← All formats" : "← All refmeta fields");
 }
 function filterNote(total, shownN) {
   if (allSources() || total === shownN) return null;
@@ -431,7 +447,7 @@ function renderField(out, path) {
       if (parent) { replaceHash(hashFor("field", parent)); route(); return; }
     }
     add(out, backLink(), h("div", {class: "detail-head"}, h("h2", null, path),
-      h("p", null, kids.length ? "Sources map to these parts of this core field:" : "No source maps to this core field.")),
+      h("p", null, kids.length ? "Sources match these parts of this refmeta field:" : "No source matches this refmeta field.")),
       kids.length ? h("ul", null, kids.map((k) => h("li", null, fieldLink(k.path), " ", h("span", {class: "muted"}, firstSentence(k.d))))) : null);
     return;
   }
@@ -442,10 +458,10 @@ function renderField(out, path) {
     h("div", {class: "detail-head", style: lvStyle(c.level)},
       h("h2", null, path),
       h("div", {class: "meta"}, h("span", {class: "sw"}), lv.title, c.t ? ` · ${c.t}` : "",
-        ` · ${plural(all.length, "native term")} from ${plural(coverage.get(path).size, "source")}`),
+        ` · ${plural(all.length, "source term")} from ${plural(coverage.get(path).size, "source")}`),
       h("p", null, c.d)),
     filterNote(all.length, rows.length),
-    rows.length ? table(["Source", "Format", "Native term", "Definition", "Example", "Notes"], rows.map(([t, m]) => h("tr", null,
+    rows.length ? table(["Source", "Format", "Source's term", "Source's definition", "Example", "About the match"], rows.map(([t, m]) => h("tr", null,
       h("td", null, srcOf(t)),
       h("td", {class: "fmt"}, formatLink(t.f)),
       h("td", {class: "code"}, t.p),
@@ -463,21 +479,21 @@ function renderFormat(out, fid) {
   add(out, backLink(),
     h("div", {class: "detail-head"},
       h("h2", null, fid),
-      h("div", {class: "meta"}, info.title, ` · ${plural(terms.length, "native term")}, ${mapped} mapped`,
+      h("div", {class: "meta"}, info.title, ` · ${plural(terms.length, "source term")}, ${mapped.toLocaleString()} matched`,
         info.retrieved ? ` · retrieved ${info.retrieved}` : ""),
       h("p", null, f.description),
       h("div", {class: "links"},
-        ext(f.docs, "Upstream docs ↗"),
-        f.specs.length ? ext(f.specs[0], f.specs.length > 1 ? `Saved spec (${f.specs.length} files)` : "Saved spec",
-          "Spec copies saved in the refmeta repository") : null,
-        f.crosswalk ? ext(f.crosswalk, "Mapping file") : h("span", {class: "muted"}, "No mapping yet"),
+        ext(f.docs, "Source's docs ↗"),
+        f.specs.length ? ext(f.specs[0], f.specs.length > 1 ? `Saved copy of the spec (${f.specs.length} files)` : "Saved copy of the spec",
+          "A copy of the spec saved in the refmeta repository") : null,
+        f.crosswalk ? ext(f.crosswalk, "refmeta match file") : h("span", {class: "muted"}, "No match file yet"),
         f.crosswalk ? h("a", {href: "convert.html#to=" + encodeURIComponent(fid)}, "Convert a file to this format") : null,
         ext(info.readme, `Notes on ${f.source}`))),
-    table(["Native term", "Maps to", "Level", "Definition", "Example"], terms.map((t) => h("tr", null,
+    table(["Term", "refmeta field", "Level", "Definition", "Example"], terms.map((t) => h("tr", null,
       h("td", {class: "code"}, t.p),
       t.m ? h("td", {class: "maps"}, t.m.map((m) => h("div", null,
               concepts.has(m.core) ? fieldLink(m.core) : h("span", {class: "mono"}, m.core), " ", mappingNotes(m))))
-          : h("td", {class: "muted"}, "Not mapped. ", t.u || ""),
+          : h("td", {class: "muted"}, "Not covered by refmeta. ", t.u || ""),
       h("td", null, LEVELS[t.m ? (concepts.get(t.m[0].core) || {}).level || unmappedLevel(t) : unmappedLevel(t)]?.title || ""),
       defnCell(t),
       h("td", {class: "ex"}, t.x ?? "")))));
@@ -488,11 +504,11 @@ function renderUnmapped(out, lv) {
   const rows = all.filter((t) => S.sources.has(srcOf(t)));
   add(out, backLink(),
     h("div", {class: "detail-head", style: lvStyle(lv)},
-      h("h2", null, "Not in the core model"),
-      h("div", {class: "meta"}, h("span", {class: "sw"}), (LEVELS[lv] || LEVELS.other).title, ` · ${plural(all.length, "native term")}`),
-      h("p", null, "Native terms that no core field holds: annotation, sample metadata, tool settings, and gaps in the model. Each row says why.")),
+      h("h2", null, "Not covered by refmeta"),
+      h("div", {class: "meta"}, h("span", {class: "sw"}), (LEVELS[lv] || LEVELS.other).title, ` · ${plural(all.length, "source term")}`),
+      h("p", null, "Source terms at this level that no refmeta field holds, such as gene annotation, sample details, tool settings, and gaps refmeta has not filled yet. Each row says why.")),
     filterNote(all.length, rows.length),
-    rows.length ? table(["Source", "Format", "Native term", "Definition", "Example", "Why not mapped"], rows.map((t) => h("tr", null,
+    rows.length ? table(["Source", "Format", "Source's term", "Source's definition", "Example", "Why refmeta does not cover it"], rows.map((t) => h("tr", null,
       h("td", null, srcOf(t)), h("td", {class: "fmt"}, formatLink(t.f)), h("td", {class: "code"}, t.p),
       defnCell(t), h("td", {class: "ex"}, t.x ?? ""), h("td", {class: "muted notes"}, t.u || "")))) : empty());
 }
@@ -504,9 +520,9 @@ function renderModel(out) {
   add(out, h("div", {class: "model"},
     h("h2", null, "Five levels"),
     h("p", null, "“A reference genome” means different things, and each is identified a different way. ",
-      "Every format mixes these levels in its own way. refmeta keeps the formats as they are and maps each one's ",
-      "native terms onto core fields at these levels, so a record can move from one format to another and say what it lost."),
-    table(["Level", "Example", "Identified by", "Core fields"],
+      "Every format mixes these levels in its own way. refmeta keeps the formats as they are and matches each one's ",
+      "terms to refmeta fields at these levels, so a record can move from one format to another and say what it lost."),
+    table(["Level", "Example", "Identified by", "refmeta fields"],
       ["assembly", "collection", "sequence", "copy", "deployment", "provenance"].map((lv) => h("tr", null,
         h("td", {style: lvStyle(lv)}, h("span", {class: "sw"}), LEVELS[lv].title,
           h("span", {class: "note"}, LEVELS[lv].what)),
@@ -517,12 +533,18 @@ function renderModel(out) {
     h("dl", {class: "words"},
       h("dt", null, "Source"), h("dd", null, `An organization or project that publishes genome metadata, such as NCBI or UCSC. refmeta covers ${ALL_SOURCES.length}.`),
       h("dt", null, "Format"), h("dd", null, `One kind of file or API response from a source, such as UCSC chrom.sizes. refmeta lists ${Object.keys(D.formats).length}.`),
-      h("dt", null, "Native term"), h("dd", null, "A field as a format names it, such as ", h("code", null, "assembly_accession"), "."),
-      h("dt", null, "Core field"), h("dd", null, "A field in refmeta's shared model, such as ", h("code", null, "assembly.accessions"), `. There are ${D.concepts.length} that sources map to.`),
-      h("dt", null, "Mapping"), h("dd", null, `The file that says which native term goes to which core field, and what is lost. ${mappedFormats} formats have one; those are the formats the converter reads and writes.`)),
+      h("dt", null, "Source term"), h("dd", null, "A field as a format names it, such as ", h("code", null, "assembly_accession"), "."),
+      h("dt", null, "refmeta field"), h("dd", null, "Each source has its own name for the same fact. The species ID is ",
+        h("code", null, "taxid"), " at NCBI, ", h("code", null, "taxonomy_id"), " at Ensembl and ", h("code", null, "taxId"),
+        " at UCSC. refmeta gives each fact one name, a refmeta field: here, ", h("code", null, "assembly.taxon.id"),
+        `. There are ${D.concepts.length} that sources match.`),
+      h("dt", null, "Match file"), h("dd", null, `The file that says which source term goes to which refmeta field, and what is lost. ${mappedFormats} formats have one; those are the formats the converter reads and writes.`),
+      h("dt", null, h("span", {class: "note-label"}, "Note")), h("dd", null, "Tells you when a match is not exact, for example when a value is not unique or is free text.")),
     h("h2", null, "Namespaces"),
-    h("p", null, "Every name and identifier in a refmeta record is a namespace plus a value. These are the official namespaces; ",
-      "any other lower-case name is allowed as a custom namespace. Source: ",
+    h("p", null, "A namespace says who issued a name or ID. GCA_000001405.29 is in namespace insdc.gca (an INSDC assembly ",
+      "accession), and hg38 is in namespace ucsc (UCSC's name). refmeta stores every name together with its ",
+      "namespace, so you can tell names from different places apart. These are the official namespaces; any other ",
+      "lower-case word can be used as a custom one. Source: ",
       ext(`${D.repo}/blob/${D.branch}/mapping/namespaces.yaml`, "namespaces.yaml"), "."),
     table(["Namespace", "Used in", "Unique within", "Pattern", "Example", "Bioregistry", "What it is"],
       D.namespaces.map((n) => h("tr", null,
@@ -545,7 +567,7 @@ function syncControls() {
   cur("sw-fields", S.view === "fields"); cur("sw-formats", S.view === "formats");
   cur("nav-browse", S.view !== "model"); cur("nav-model", S.view === "model");
   $("q").placeholder = S.view === "formats" ? "Search formats and their terms (e.g. chrom.sizes, fasta, md5)"
-    : "Search core fields and native terms (e.g. accession, md5, dbkey)";
+    : "Search terms and definitions (e.g. accession, md5, dbkey)";
   if (document.activeElement !== $("q")) $("q").value = S.q;
   $("level").hidden = S.view !== "fields";
   $("level").value = S.level;

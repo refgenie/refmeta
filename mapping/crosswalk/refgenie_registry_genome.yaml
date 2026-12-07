@@ -23,7 +23,8 @@ rules:
   core: collection.aliases[namespace=refgenie].value
   direction: both
   transform: null
-  lossy: Registry name and aliases share the refgenie namespace; on write this list also holds the name.
+  lossy: The registry name and these aliases share the refgenie namespace. When writing, refmeta puts the name in this list
+    too.
   example:
     native: &id001 [GRCh38]
     core: *id001
@@ -58,8 +59,8 @@ rules:
   core: collection.provider
   direction: both
   transform: null
-  lossy: Despite its key, it names who distributed the sequence set (UCSC vs Ensembl for the same assembly), so
-    it maps to the collection, not the assembly.
+  lossy: Despite its name, it says who distributed the FASTA (UCSC or Ensembl for the same assembly), so refmeta records it
+    as the FASTA's provider, not as part of the assembly.
   example: {native: NCBI, core: NCBI, file: examples/registry_genome_hg38.yaml}
 - native: assembly.accession
   core: assembly.accessions
@@ -102,7 +103,7 @@ rules:
   core: copies[kind=fasta].checksums.md5
   direction: both
   transform: null
-  lossy: One checksum for possibly several source URLs; it is attached to the first one.
+  lossy: One checksum for possibly several download URLs; refmeta attaches it to the first.
   example: {native: a08035b6a6e31780e96a34008ff21bd6, core: a08035b6a6e31780e96a34008ff21bd6, file: examples/registry_genome_hg38.yaml}
 - {native: fasta.checksum.sha256, core: 'copies[kind=fasta].uncompressedChecksums.sha256', direction: both, transform: null,
   missing: compute_on_registration, lossy: null, example: null, note: 'Every collected registry entry has the sentinel
@@ -119,8 +120,8 @@ rules:
   transform: null
   lossy: null
   example: {native: 195, core: 195, file: examples/registry_genome_hg38.yaml}
-- {native: fhr.license, core: assembly.reuseConditions, direction: both, transform: null, lossy: SPDX id in the
-    registry; shares the core field with FHR reuseConditions., example: null, note: No example file sets this field.}
+- {native: fhr.license, core: assembly.reuseConditions, direction: both, transform: null, lossy: An SPDX license id. It goes
+      in the same refmeta field as FHR's reuseConditions., example: null, note: No example file sets this field.}
 - {native: fhr.funding, core: assembly.funding, direction: both, transform: null, lossy: null, example: null, note: No
     example file sets this field.}
 - {native: fhr.scholarly_article, core: assembly.scholarlyArticle, direction: both, transform: null, lossy: null,

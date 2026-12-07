@@ -34,7 +34,7 @@ rules:
   core: assembly.taxon.name
   direction: both
   transform: null
-  lossy: Case is not normalized (homo sapiens).
+  lossy: Capitalization is not fixed, so you may see 'homo sapiens'.
   example: {native: Homo sapiens, core: Homo sapiens, file: examples/annotationhub_AH13963.json}
 - native: taxonomyid
   core: assembly.taxon.id
@@ -52,7 +52,7 @@ rules:
   core: copies[].location
   direction: both
   transform: null
-  lossy: Relative to location_prefix, which is not joined in.
+  lossy: A partial path. Put location_prefix in front of it to get the full address; refmeta does not do this for you.
   example:
     native: &id001 [goldenPath/hg38/bigZips/hg38.2bit]
     core: *id001

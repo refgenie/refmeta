@@ -75,7 +75,7 @@ rules:
   core: sequences[].aliases[namespace=unspecified].value
   direction: both
   transform: null
-  lossy: The legacy file has no column labels, so the authority of each alias is unknown.
+  lossy: The old file has no column headers, so nothing says who issued each alias; their namespace is 'unspecified'.
   example:
     native: &id001 ['1', CM000663.2, NC_000001.11]
     core: *id001

@@ -18,7 +18,7 @@
 #- https://www.ebi.ac.uk/ena/portal/api/returnFields?result=sequence
 #- https://refgenie.github.io/refmeta/core/0.1/core.schema.json
 subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	subject_type	object_type	comment
-ena_portal_sequence:assembly_accession	assembly_accession	skos:closeMatch	refmeta:assembly.labels.value	assembly.labels[namespace=ena.chain].value	semapv:ManualMappingCuration	rdf property	rdf property	Lossy: The unversioned accession chain; it names every version, so it is a label.
+ena_portal_sequence:assembly_accession	assembly_accession	skos:closeMatch	refmeta:assembly.labels.value	assembly.labels[namespace=ena.chain].value	semapv:ManualMappingCuration	rdf property	rdf property	Lossy: The accession without its version number (GCA_000001405). It stands for every version, so it does not point to one exact assembly.
 ena_portal_sequence:sequence_accession	sequence_accession	skos:exactMatch	refmeta:sequences.aliases.value	sequences[].aliases[namespace=insdc].value	semapv:ManualMappingCuration	rdf property	rdf property	
 ena_portal_sequence:description	description	skos:exactMatch	refmeta:sequences.description	sequences[].description	semapv:ManualMappingCuration	rdf property	rdf property	
 ena_portal_sequence:organelle	organelle	skos:closeMatch	refmeta:sequences.molecule	sequences[].molecule	semapv:ManualMappingCuration	rdf property	rdf property	Value transformed (map). Lossy: Only organelle sequences have a value; nuclear chromosomes stay empty.

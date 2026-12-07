@@ -38,7 +38,8 @@ rules:
   core: assembly.vitalStats.totalBasePairs
   direction: both
   transform: null
-  lossy: Length of the 194 primary toplevel sequences, MT included; NCBI's total for .29 is 16569 bp (the MT) shorter.
+  lossy: Total length of Ensembl's 194 main sequences, including the mitochondrion. NCBI's total for GCA_000001405.29 leaves
+    the mitochondrion out, so it is 16,569 bp shorter.
   example: {native: 3099750718, core: 3099750718, file: examples/rest_info_assembly_homo_sapiens.json}
 - native: assembly_date
   core: assembly.releaseDate

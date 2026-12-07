@@ -102,7 +102,7 @@ rules:
   core: assembly.releaseDate
   direction: both
   transform: null
-  lossy: ENA's first-created date, a few days after NCBI's release date.
+  lossy: The date ENA first created the record, usually a few days after NCBI's release date.
   example: {native: '2013-12-21', core: '2013-12-21', file: examples/portal_assembly_GCA_000001405.15.json}
 - native: strain
   core: assembly.taxon.strain
@@ -155,7 +155,7 @@ rules:
   core: assembly.vitalStats.totalBasePairs
   direction: both
   transform: null
-  lossy: Counts every sequence including alt loci.
+  lossy: Counts every sequence, including alt loci (alternate versions of some regions).
   example: {native: 3209286105, core: 3209286105, file: examples/portal_assembly_GCA_000001405.15.json}
 unmapped:
 - {native: accession, reason: The unversioned chain (GCA_000001405); assembly_set_accession is the versioned id.}

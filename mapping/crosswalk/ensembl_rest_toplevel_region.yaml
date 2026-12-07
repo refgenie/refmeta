@@ -35,9 +35,9 @@ rules:
       keys: {dbname: namespace, name: value}
       values:
         namespace: {UCSC: ucsc, INSDC: insdc, RefSeq_genomic: refseq}
-  lossy: Ensembl external_db names become refmeta namespaces (RefSeq_genomic -> refseq). No INSDC synonym exists
-    when the Ensembl name already is the accession. One served RefSeq synonym is the text 'na' (KI270721.1); it
-    passes through.
+  lossy: Ensembl says which database each synonym comes from (external_db); refmeta uses that as the namespace (RefSeq_genomic
+    becomes refseq). There is no INSDC synonym when Ensembl's own name already is the INSDC accession. One RefSeq synonym from
+    Ensembl is the text 'na' (for KI270721.1); refmeta passes it through unchanged.
   example:
     native:
     - {dbname: UCSC, name: chrUn_KI270757v1}
